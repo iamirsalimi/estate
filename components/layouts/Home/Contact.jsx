@@ -1,12 +1,11 @@
 import { useState } from 'react'
+import Image from 'next/image';
 import * as yup from 'yup'
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import toast from 'react-hot-toast';
-import Image from 'next/image';
+import toast, { Toaster } from 'react-hot-toast';
 
-// import Title from '@/components/modules/Title/Title'
-// import {autoFetch} from '@/utils/autoFetch';
+import {autoFetch} from '@/utils/autoFetch';
 
 import { TiLocationOutline } from "react-icons/ti";
 import { IoCall } from "react-icons/io5";
@@ -45,35 +44,40 @@ function Contact() {
     })
 
     const submitForm = async data => {
-        // console.log(data)
-        // setIsSubmitting(true)
-        // toastId = toast.loading('Submitting Form')
+        setIsSubmitting(true)
+        toastId = toast.loading('Submitting Form')
 
         let newContact = { name: data.name, email: data.email, message: data.message }
-        console.log(newContact)
-        // try {
-        //   let res = await autoFetch('/api/contact', {
-        //     method: "POST",
-        //     body: JSON.stringify(newContact)
-        //   })
-        //   // console.log(res)
-        //   if (res.status == 201) {
-        //     toast.dismiss(toastId)
-        //     toast.success('Form Submitted Successfully')
-        //     toast.success('Our Team will get in touch with you ASAP ,tnx for your patience')
+        console.log('new contact -> ' , newContact)
+     
+        try {
+          let res = await autoFetch('/api/contact', {
+            method: "POST",
+            headers : {
+                'Content-type' : 'application/json'
+            },
+            body: JSON.stringify(newContact)
+          })
 
-        //     // reset input value
-        //     setValue('name', '')
-        //     setValue('email', '')
-        //     setValue('message', '')
-        //   }
+        //   console.log(res)
 
-        // } catch (err) {
-        //   toast.dismiss(toastId)
-        //   toast.error(err)
-        // } finally {
-        //   setIsSubmitting(false)
-        // }
+          if (res.status == 201) {
+            toast.dismiss(toastId)
+            toast.success('Form Submitted Successfully')
+            toast.success('Our Team will get in touch with you ASAP ,tnx for your patience')
+
+            // reset input value
+            setValue('name', '')
+            setValue('email', '')
+            setValue('message', '')
+          }
+
+        } catch (err) {
+          toast.dismiss(toastId)
+          toast.error(err)
+        } finally {
+          setIsSubmitting(false)
+        }
     }
 
     return (
@@ -85,13 +89,13 @@ function Contact() {
 
             <div className="flex flex-col md:flex-col lg:flex-row items-start justify-start gap-7 mt-5">
                 {/* left-side contact */}
-                <div className="w-full h-full rounded-4xl overflow-hidden flex flex-col sm:flex-row items-start gap-7 p-3 border border-gray-300 bg-gray-200">
+                <div className="w-full h-full rounded-4xl overflow-hidden flex flex-col sm:flex-row items-start gap-7 p-3 border border-gray-300 bg-gray-100">
 
                     <div className="w-full lg:min-w-1/2 h-[calc[100vh-5rem]] md:h-[calc(75vh-1rem)] rounded-2xl overflow-hidden">
                         <Image
                             src="/Images/35 Lovely Wooden Cottages Tucked into Nature.jpg"
                             className="w-full h-full object-cover object-center"
-                            alt="contact Image"
+                            alt="Contact Image"
                             width={1000}
                             height={500}
                         />
@@ -151,7 +155,7 @@ function Contact() {
                                 <div className="w-full relative select-none">
                                     <input
                                         type="text"
-                                        className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
+                                        className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-100 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                                         {...register('name')}
                                     />
                                     <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Name</span>
@@ -163,7 +167,7 @@ function Contact() {
                                 <div className="w-full relative select-none">
                                     <input
                                         type="text"
-                                        className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
+                                        className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-100 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                                         {...register('email')}
                                     />
                                     <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Email</span>
@@ -175,7 +179,7 @@ function Contact() {
                                 <div className="sm:col-start-1 sm:col-end-3 w-full relative select-none">
                                     <textarea
                                         {...register('message')}
-                                        className="w-full min-h-32 rounded-2xl resize-x-none p-3 w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
+                                        className="w-full min-h-32 resize-x-none p-3 rounded-2xl border border-gray-300 bg-gray-100 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                                     ></textarea>
                                     <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Message</span>
                                     {errors?.message && (
@@ -185,7 +189,7 @@ function Contact() {
                             </div>
 
                             <button
-                                className="w-full py-2 rounded-2xl cursor-pointer border border-transparent text-white bg-black hover:bg-white hover:text-black hover:border-black transition-all font-bold"
+                                className="w-full py-2 rounded-2xl cursor-pointer border border-transparent text-white bg-black diabled:bg-gray-700 disabled:hover:bg-gray-700 disabled:hover:text-white hover:bg-white hover:text-black hover:border-black transition-all font-bold"
                                 disabled={isSubmitting}
                             >
                                 {isSubmitting ? 'Sending...' : 'Send Message'}
@@ -196,6 +200,10 @@ function Contact() {
 
                 </div>
             </div>
+            <Toaster
+                position="top-left"
+                reverseOrder={false}
+            />
         </div>
     )
 }

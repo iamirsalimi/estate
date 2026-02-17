@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 
-function Accordion({ title, defaultOpenValue = false, children , index }) {
+function Accordion({ title, defaultOpenValue = false, children , index , propertyPageFlag , panelFlag = false , readFlag , checkLink}) {
     const [isOpen, setIsOpen] = useState(defaultOpenValue)
 
     return (
@@ -11,13 +12,21 @@ function Accordion({ title, defaultOpenValue = false, children , index }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4 }}
-            className={`w-full h-fit p-2 pb-5 last:pb-0 select-none relative !z-${index}`}
+            className={`w-full h-fit p-2 ${panelFlag ? 'pb-2' : 'pb-5'} select-none relative !z-${index} ${propertyPageFlag ? 'border border-gray-200 rounded-2xl bg-gray-100' : 'md:pb-0'}`}
         >
             <div 
                 className="flex items-center justify-between cursor-pointer"
                 onClick={() => setIsOpen(prev => !prev)}
             >
-                <h2 className="text-black font-sans font-bold text-base xs:text-lg sm:text-xl">{title}</h2>
+                <div className="flex items-center justify-start gap-1">
+                    <h2 className="text-black font-sans font-bold text-base xs:text-lg sm:text-xl">{title}</h2>
+                    {panelFlag && checkLink && (
+                        <Link href={checkLink} className="bg-black text-white rounded-lg px-2 py-1 text-sm font-semibold">visit</Link>
+                    )}
+                    {panelFlag && !readFlag && (
+                        <span className="bg-yellow-500 rounded-lg px-2 py-1 text-black text-sm font-semibold">New Notification</span>
+                    )}
+                </div>
                 <motion.svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"

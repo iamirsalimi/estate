@@ -4,8 +4,6 @@ import Image from "next/image";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import { motion, AnimatePresence } from 'motion/react'
 
-import { Autoplay } from 'swiper/modules';
-
 import SliderProperty from "@/components/modules/SliderProperty/SliderProperty";
 
 import { IoIosArrowRoundBack } from "react-icons/io";
@@ -16,11 +14,11 @@ import 'swiper/css/free-mode';
 import 'swiper/css/pagination';
 
 
-function TrendHouses() {
+function TrendHouses({properties}) {
     const [activeIndex, setActiveIndex] = useState(1)
     let swiperRef = useRef(null)
 
-    console.log(activeIndex)
+    console.log(properties)
 
     return (
         <div id="TrendProperties">
@@ -42,11 +40,11 @@ function TrendHouses() {
                         className="relative h-full w-full"
                     >
 
-                        {[1, 2, 3, 4].map(index => (
+                        {properties.map(property => (
                             <SwiperSlide>
                                 <AnimatePresence key={activeIndex} mode="wait">
                                     <motion.div
-                                        key={index}
+                                        key={property._id}
                                         initial={{ opacity: 0, y: -40 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: -40 }}
@@ -57,7 +55,7 @@ function TrendHouses() {
                                         }}
                                         className="h-full"
                                     >
-                                        <SliderProperty index={activeIndex} />
+                                        <SliderProperty index={activeIndex} {...property}  />
                                     </motion.div>
                                 </AnimatePresence>
                             </SwiperSlide>

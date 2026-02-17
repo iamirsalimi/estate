@@ -14,6 +14,7 @@ function About() {
                         src="/Images/35 Lovely Wooden Cottages Tucked into Nature.jpg"
                         fill={true}
                         className="w-full h-full object-center object-cover"
+                        alt="About Image"
                     />
                 </div>
                 <div className="w-full lg:w-1/2 h-full flex flex-col gap-5 py-5">

@@ -10,6 +10,7 @@ function Header() {
                 src="/Images/35 Lovely Wooden Cottages Tucked into Nature.jpg"
                 fill={true}
                 className="w-screen h-full object-center object-cover"
+                alt="Header Image"
             />
             <div className="max-h-[70vh] w-full absolute bottom-4 flex flex-col gap-5">
                 <div className="container mx-auto">
@@ -28,7 +29,7 @@ function Header() {
                             Build Your World, One Property at a Time.Build Your World, One Property at a Time.Build Your World, One Property at a Time.
                         </p>
                     </div>
-                    
+
                     <FilterForm />
                 </div>
             </div>

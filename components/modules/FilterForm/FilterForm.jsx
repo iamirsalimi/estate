@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import { IoFilter } from "react-icons/io5";
 
-function FilterForm() {
+function FilterForm({ bgFlag }) {
     const [activeFilterType, setActiveFilterType] = useState('City') // City or House or Residential or Apartment
     const [showModal, setShowModal] = useState(false)
 
@@ -10,7 +10,7 @@ function FilterForm() {
 
     return (
         <>
-            <div className="bg-white rounded-2xl p-5 flex flex-col gap-2 mt-5">
+            <div className={`${bgFlag ? 'bg-gray-100 w-full' : 'bg-white'} rounded-2xl p-5 flex flex-col gap-2 mt-5`}>
                 <div
                     className="flex lg:hidden items-center justify-center gap-2 select-none cursor-pointer"
                     onClick={e => setShowModal(true)}
@@ -27,7 +27,7 @@ function FilterForm() {
                             className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                             placeholder="Enter Type"
                         />
-                        <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Looking for</span>
+                        <span className={`absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black ${bgFlag ? 'bg-gray-100' : 'bg-white'} text-sm`}>Looking for</span>
                     </div>
                     <div className="w-full relative select-none">
                         <input
@@ -35,7 +35,7 @@ function FilterForm() {
                             className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                             placeholder="Enter Type"
                         />
-                        <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Price</span>
+                        <span className={`absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black ${bgFlag ? 'bg-gray-100' : 'bg-white'} text-sm`}>Price</span>
                     </div>
                     <div className="w-full relative select-none">
                         <input
@@ -43,7 +43,7 @@ function FilterForm() {
                             className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                             placeholder="Enter Type"
                         />
-                        <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Location</span>
+                        <span className={`absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black ${bgFlag ? 'bg-gray-100' : 'bg-white'} text-sm`}>Location</span>
                     </div>
                     <div className="w-full relative select-none">
                         <input
@@ -51,7 +51,7 @@ function FilterForm() {
                             className="w-full rounded-2xl p-3 border border-gray-300 bg-gray-200 outline-none peer focus:border-sky-500 text-gray-600 focus:text-sky-500 transition-colors text-sm md:text-base"
                             placeholder="Enter Type"
                         />
-                        <span className="absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black bg-white text-sm">Number of rooms</span>
+                        <span className={`absolute peer-focus:text-sky-500 transition-all -top-6 left-0 text-black ${bgFlag ? 'bg-gray-100' : 'bg-white'} text-sm`}>Number of rooms</span>
                     </div>
                 </div>
                 <div className="hidden lg:flex flex-col md:flex-row gap-5 items-center justify-between">
@@ -238,7 +238,7 @@ function FilterForm() {
                             </div>
                         </div>
 
-                        <button className="bg-black w-full lg:w-fit px-5 py-2 text-sm xs:text-base rounded-3xl border border-black text-white hover:bg-white hover:text-black cursor-pointer transition-colors">Search Properties</button>
+                        <button className={`bg-black w-full lg:w-fit px-5 py-2 text-sm xs:text-base rounded-3xl ${bgFlag ? 'hover:bg-gray-100' : 'hover:bg-white'} border border-black text-white hover:text-black cursor-pointer transition-colors`}>Search Properties</button>
                     </div>
                 </div>
             </div>

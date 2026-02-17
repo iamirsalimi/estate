@@ -23,7 +23,7 @@ function Footer() {
                             <a href="/#TopProperties">Top Properties</a>
                         </li>
                     </ul>
-                    <h2 className="text-xl font-bold text-black">EverGreen</h2>
+                    <Link href="/" className="text-xl font-bold text-black">EverGreen</Link>
                     <ul className="flex md:hidden flex-col lg:flex-row items-center justify-start gap-3">
                         <li className="text-gray-600">
                             <a href="/#Home">Home</a>
